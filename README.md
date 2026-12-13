@@ -2,6 +2,28 @@
 
 An AI-powered research agent that investigates a given topic, gathers information from different sources, analyzes the findings, and generates a structured research report.
 
+## Understand What We Are Building
+
+Imagine a user submits the following request:
+
+> Research React Server Components and explain their advantages and disadvantages.
+
+The agent should be able to perform the following steps:
+
+1. Analyze the user's request.
+2. Break down the topic into smaller research questions.
+3. Determine what information is needed to answer those questions.
+4. Use web search tools to find relevant information.
+5. Retrieve relevant web pages and extract their content.
+6. Analyze and compare information from multiple sources.
+7. Perform additional searches if the collected information is insufficient.
+8. Generate a structured research report.
+9. Include sources and references in the final report.
+
+The key point is:
+
+**The agent should not simply be a predefined sequence of function calls. It should be able to make decisions about what to do next based on the information it gathers.**
+
 ## Features
 
 - Search the web for relevant information.
@@ -9,22 +31,6 @@ An AI-powered research agent that investigates a given topic, gathers informatio
 - Analyze and summarize collected data.
 - Generate structured research reports.
 - Provide source references for findings.
-
-## Example
-
-Input:
-
-Research React Server Components and explain their advantages and disadvantages.
-
-Output:
-A structured report containing:
-
-- Introduction
-- Key Concepts
-- Advantages
-- Disadvantages
-- Findings
-- References
 
 ## Tech Stack
 
