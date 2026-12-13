@@ -79,6 +79,42 @@ The key point is:
 - LLM API
 - Web Search API
 
+## Configuration
+
+Copy `env-example` to `.env` and set the following variables:
+
+| Variable                       | Default | Description                                                                 |
+| ------------------------------ | ------- | --------------------------------------------------------------------------- |
+| `OPENROUTER_API_KEY`           | —       | Required. Your OpenRouter API key.                                          |
+| `CURRENT_MODEL`                | —       | Primary model ID to call.                                                   |
+| `FALLBACK_MODELS`              | —       | Comma-separated fallback model IDs, tried in order.                         |
+| `ALLOW_PAID_MODELS`            | `false` | When `false`, only free models (`:free` or zero-priced) are used.           |
+| `LLM_TIMEOUT_MS`               | `30000` | Per-request timeout in milliseconds.                                        |
+| `LLM_MAX_ATTEMPTS`             | `3`     | Retry attempts per model before falling back to the next one.               |
+| `LLM_MAX_DISCOVERED_FALLBACKS` | `3`     | How many auto-discovered free models to try as a last resort.               |
+| `LLM_MAX_SUGGESTIONS`          | `5`     | Number of suggested free models shown when all attempts fail.               |
+
+## Error Handling
+
+LLM failures are classified into `LlmError` instances (see `src/llm/errors.ts`) with a `kind`, a `retryable` flag, and optional `statusCode`, `retryAfterMs`, `model`, and `suggestions`.
+
+| Kind                  | Retryable | Behavior                                                              |
+| --------------------- | --------- | --------------------------------------------------------------------- |
+| `rate-limit`          | yes       | Retried, honoring `Retry-After` headers when present.                 |
+| `timeout`             | yes       | Retried, then falls back to the next model.                           |
+| `connection`          | yes       | Retried on network/socket failures.                                   |
+| `empty-response`      | yes       | Retried when the model returns no content.                            |
+| `server`              | 5xx only  | Retried on OpenRouter server errors.                                  |
+| `model-unavailable`   | no        | Immediately falls back to the next model.                             |
+| `auth`                | no        | Fatal: invalid API key or access.                                     |
+| `payment`             | no        | Fatal: insufficient credits or quota.                                 |
+| `bad-request`         | no        | Fatal: malformed request (HTTP 400/422).                              |
+| `aborted`             | no        | Fatal: cancelled via `AbortSignal`.                                   |
+| `paid-model-blocked`  | no        | Fatal: paid model rejected while `ALLOW_PAID_MODELS=false`.           |
+| `unknown`             | no        | Unclassified error passed through with its original message.          |
+
+Retries use exponential backoff with jitter (`src/utils/retry.ts`). When every model is exhausted, the client discovers free models from OpenRouter, tries a few as a last resort, and finally throws a `LlmError` listing the models tried and free-model suggestions.
+
 ## Goal
 
 The goal of this project is to explore AI Agent development, understand tool calling, planning, context management, and the agent execution loop.
