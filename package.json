@@ -1,0 +1,30 @@
+{
+  "name": "research-agent",
+  "version": "1.0.0",
+  "description": "An AI-powered research agent that investigates a given topic, gathers information from different sources, analyzes the findings, and generates a structured research report.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nafasebra/research-agent.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/nafasebra/research-agent/issues"
+  },
+  "homepage": "https://github.com/nafasebra/research-agent#readme",
+  "dependencies": {
+    "@openrouter/sdk": "^1.5.218",
+    "dotenv": "^18.0.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}
