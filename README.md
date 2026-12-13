@@ -32,6 +32,47 @@ The key point is:
 - Generate structured research reports.
 - Provide source references for findings.
 
+
+## structure
+
+```
+                User
+                  |
+                  v
+            Research Agent
+                  |
+                  v
+              Planner
+                  |
+                  v
+             LLM (OpenRouter)
+                  |
+                  v
+          Tool Calling Decision
+                  |
+          +-------+-------+
+          |               |
+          v               v
+      Web Search       Web Fetch
+          |               |
+          v               v
+       Results         Web Pages
+          |               |
+          +-------+-------+
+                  |
+                  v
+             Research Memory
+                  |
+                  v
+              Analyzer
+                  |
+                  v
+             Report Writer
+                  |
+                  v
+             Final Report
+```
+
 ## Tech Stack
 
 - TypeScript
